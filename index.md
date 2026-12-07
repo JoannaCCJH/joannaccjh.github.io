@@ -1,5 +1,10 @@
 ---
 layout: home
+image:
+  path: /assets/img/joanna.jpg
+  alt: Joanna Jiahuan Cheng
+twitter:
+  card: summary
 ---
 
 I am a combined B.S./M.S.E. student in Computer Science at **Johns Hopkins

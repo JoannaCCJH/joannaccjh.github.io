@@ -18,7 +18,7 @@ layout: default
     {{ content }}
   </div>
   {%- if a.photo %}
-  <div class="intro-photo"><img src="{{ a.photo | relative_url }}" alt="{{ a.name }}"></div>
+  <div class="intro-photo"><img src="{{ a.photo | relative_url }}" alt="{{ a.full_name | default: a.name }}"></div>
   {%- endif %}
 </section>
 

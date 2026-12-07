@@ -1,8 +1,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="icon" href="{{ '/assets/img/favicon-32.png' | relative_url }}?v=2" sizes="32x32" type="image/png">
 <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}?v=2">
 {%- seo -%}
 {%- feed_meta -%}
+{%- if page.url == '/' %}
+{%- assign a = site.author %}
+{%- capture same_as %}{% if a.scholar %}{{ a.scholar }}|{% endif %}{% if a.github %}https://github.com/{{ a.github }}|{% endif %}{% if a.linkedin %}{{ a.linkedin }}|{% endif %}{% if a.x %}https://x.com/{{ a.x }}|{% endif %}{% if a.orcid %}https://orcid.org/{{ a.orcid }}{% endif %}{% endcapture %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ a.full_name | default: a.name | jsonify }},
+  "alternateName": {{ a.name | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "image": {{ a.photo | absolute_url | jsonify }},
+  "jobTitle": {{ a.role | jsonify }},
+  "affiliation": {"@type": "CollegeOrUniversity", "name": {{ a.affiliation | jsonify }}, "url": {{ a.affiliation_url | jsonify }}},
+  "sameAs": {{ same_as | split: '|' | jsonify }}
+}
+</script>
+{%- endif %}
