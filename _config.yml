@@ -37,6 +37,10 @@ availability: >-
 # Bold this name wherever it appears in an author list.
 highlight_author: Jiahuan Cheng
 
+# Search engine ownership verification (rendered by jekyll-seo-tag).
+webmaster_verifications:
+  google: cw79HX7jfvLQjSbnsMlwBlyDWefA8NUzZahLybtBDpA
+
 # ---------------------------------------------------------------------------
 # Navigation. Delete any line you don't want.
 # ---------------------------------------------------------------------------
